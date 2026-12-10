@@ -1,109 +1,47 @@
+"""Rebuild the frozen snapshot from NASA GISTEMP v4, using complete years only."""
 import csv
-#import os
-import urllib
-#import dataconverters.xls
-sources = [ "http://cdiac.ornl.gov/ftp/trends/temp/hansen/gl_land.txt?force_download=true",
-            "http://cdiac.ornl.gov/ftp/trends/temp/hansen/gl_land_ocean.txt?force_download=true",
-            "http://cdiac.ornl.gov/ftp/trends/temp/hansen/nhsh.txt?force_download=true",
-            "http://cdiac.ornl.gov/ftp/trends/temp/hansen/norlowsou.txt?force_download=true" ]
-archive = 'archive/'
-out_annual = 'data/global-temp-annual.csv'
-out_5yr = 'data/global-temp-5yr.csv'
+import io
+import json
+import pathlib
+import subprocess
+from decimal import Decimal, ROUND_HALF_UP
 
-def string_between(string, before, after):
-	temp = string.split(before)[1]
-	temp = temp.split(after)[0]
-	return temp
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+BASE = 'https://data.giss.nasa.gov/gistemp/tabledata_v4/'
+HEADER = ['Year', 'Land', 'Land and Ocean', 'N Hem', 'S Hem', 'Band 1', 'Band 2', 'Band 3']
 
-def execute():
-    names = []
-    for s in sources:
-        name = string_between(s,'hansen/','?force_download')
-        urllib.urlretrieve(s, archive+name)
-        names.append(name)
+def fetch(name, skip=0):
+    text = subprocess.check_output(['curl', '--fail', '--location', '--retry', '3', '--max-time', '60', BASE+name], text=True)
+    rows = list(csv.DictReader(io.StringIO('\n'.join(text.splitlines()[skip:]))))
+    if not rows or 'Year' not in rows[0]:
+        raise ValueError('NASA response is not a year-indexed CSV')
+    (ROOT/'archive').mkdir(exist_ok=True)
+    (ROOT/'archive'/name).write_text(text)
+    return rows
 
-    header = ['Year', 'Land', 'Land and Ocean','N Hem','S Hem','Band 1','Band 2','Band 3']
-
-    records_annual = []
-    records_5yr = []
-    temp = 0
-    for line in open(archive+'gl_land.txt'):
-        if '--------' in line:
-            temp+=1
+def main():
+    land = {r['Year']: r['J-D'] for r in fetch('GLB.Ts.csv', 1) if r['J-D'] != '***'}
+    zones = fetch('ZonAnn.Ts+dSST.csv')
+    annual = []
+    for r in zones:
+        if r['Year'] not in land:
             continue
-        if(temp < 2):
-            continue
-        data = line.strip().split(' ')
-        data = filter(None,data)
-        year = data[0]
-        half = (len(data) - 1)/2
-        records_annual.append([year] + data[1:half+1])
-        records_5yr.append([year] + data[half+1:])
+        values = [land[r['Year']]] + [r[k] for k in ['Glob','NHem','SHem','24N-90N','24S-24N','90S-24S']]
+        annual.append([r['Year']] + [str(Decimal(v).quantize(Decimal('.01'))) for v in values])
+    years = [int(r[0]) for r in annual]
+    if years != list(range(1880, years[-1]+1)) or years[-1] < 2025:
+        raise ValueError('Incomplete NASA annual history')
+    smooth = []
+    for i, row in enumerate(annual):
+        values = ['']*7
+        if 2 <= i < len(annual)-2:
+            values = [str((sum(Decimal(r[j]) for r in annual[i-2:i+3])/5).quantize(Decimal('.01'), rounding=ROUND_HALF_UP)) for j in range(1,8)]
+        smooth.append([row[0]]+values)
+    for name, rows in [('global-temp-annual.csv',annual),('global-temp-5yr.csv',smooth)]:
+        with (ROOT/'data'/name).open('w', newline='') as f:
+            w=csv.writer(f,lineterminator='\n');w.writerow(HEADER);w.writerows(rows)
+    mirror = [{k: (v if k == 'Year' else float(v)) for k,v in zip(HEADER,row)} for row in annual]
+    (ROOT/'data/global-temp-annual.json').write_text(json.dumps(mirror, indent=2)+'\n')
+    print(f'Wrote {len(annual)} annual and {len(smooth)} five-year rows through {years[-1]}')
 
-    temp = 0
-    for line in open(archive+'gl_land_ocean.txt'):
-        if '--------' in line:
-            temp+=1
-            continue
-        if(temp < 2):
-            continue
-        data = line.strip().split(' ')
-        data = filter(None,data)
-        year = data[0]
-        half = (len(data) - 1)/2
-        i = int(year) - 1880
-        records_annual[i]+=data[1:half+1]
-        records_5yr[i]+=data[half+1:]
-
-    temp = 0
-    for line in open(archive+'nhsh.txt'):
-        if '--------' in line:
-            temp+=1
-            continue
-        if(temp < 2):
-            continue
-        data = line.strip().split(' ')
-        data = filter(None,data)
-        year = data[0]
-        half = (len(data) - 1)/2
-        i = int(year) - 1880
-        records_annual[i]+=data[1:half+1]
-        records_5yr[i]+=data[half+1:]
-
-    temp = 0
-    for line in open(archive+'norlowsou.txt'):
-        if '--------' in line:
-            temp+=1
-            continue
-        if(temp < 2):
-            continue
-        data = line.strip().split(' ')
-        data = filter(None,data)
-        year = data[0]
-        half = (len(data) - 1)/2
-        i = int(year) - 1880
-        records_annual[i]+=data[1:half+1]
-        records_5yr[i]+=data[half+1:]
-
-    for i in range(len(records_annual)):
-        r = records_annual[i]
-        if len(r) < 8:
-            r+=['']*(8-len(r))
-        records_annual[i] = [x.replace('-99.99','') for x in r[:-3]]
-        records_annual[i]+= [x.replace('-9.99','') for x in r[-3:]]
-
-    for i in range(len(records_5yr)):
-        r = records_5yr[i]
-        if len(r) < 8:
-            r+=['']*(8-len(r))
-        records_5yr[i] = [x.replace('-99.99','') for x in r[:-3]]
-        records_5yr[i]+= [x.replace('-9.99','') for x in r[-3:]]
-
-    writer = csv.writer(open(out_annual, 'w'), lineterminator='\n')
-    writer.writerow(header)
-    writer.writerows(records_annual)
-    writer = csv.writer(open(out_5yr, 'w'), lineterminator='\n')
-    writer.writerow(header)
-    writer.writerows(records_5yr)
-
-execute()
+if __name__ == '__main__': main()

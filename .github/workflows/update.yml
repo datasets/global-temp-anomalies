@@ -1,0 +1,23 @@
+name: Refresh frozen NASA snapshot
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/process.py
+      - run: python -m unittest discover -s tests
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit refreshed data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data archive
+          git diff --cached --quiet || git commit -m 'Refresh NASA temperature snapshot'
+          git push

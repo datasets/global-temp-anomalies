@@ -1,71 +1,25 @@
-<a className="gh-badge" href="https://datahub.io/core/global-temp-anomalies"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
+NASA GISTEMP temperature anomalies for the globe, both hemispheres and three latitude bands, from 1880 to 2025. Values are degrees Celsius relative to the 1951–1980 average.
 
+## What stands out
 
-⚠️⚠️⚠️ DATA HAS BEEN DEPRECATED ⚠️⚠️⚠️
-
-Nasa GISS Surface Temperature (GISTEMP) Analysis. Four different series are provided: Global Annual Temperature Anomalies (Land) 1880-2014, Global Annual Temperature Anomalies (Land and Ocean) 1880-2014, Hemispheric Temperature Anomalies (Land+ Ocean) 1880-2014 and Annual Temperature anomalies (Land + Ocean) for three latitude bands that cover 30%, 40% and 30% of the global area, respectively, 1900-2014.
+2024 was the warmest complete year in this snapshot: about 1.3°C above the 1951–1980 average. The 2025 global land-ocean anomaly was about 1.2°C. These are not differences from the preindustrial baseline used in the Paris Agreement.
 
 ## Data
 
-### Period of Record
-> 1880-2014 (Anomalies are relative to the 1951-80 base period means.)
+`data/global-temp-annual.csv` contains annual anomalies. `data/global-temp-5yr.csv` contains centered five-year arithmetic means, rounded to two decimal places. The first and last two years are blank in the smoothed file because a complete centered window is unavailable.
 
-### Description
+Both files retain the original eight columns: `Year`, `Land`, `Land and Ocean`, `N Hem`, `S Hem`, `Band 1`, `Band 2`, `Band 3`. The `Land` series is NASA's station-only global estimate, not simply the average over the world's land area. The other six series combine land and ocean temperatures. The latitude bands are northern extratropics, tropics and southern extratropics; NASA's source labels them 24N–90N, 24S–24N and 90S–24S.
 
-> The NASA GISS Surface Temperature (GISTEMP) analysis provides a measure of the changing global surface temperature with monthly resolution for the period since 1880, when a reasonably global distribution of meteorological stations was established. The input data Ruedy et al. use for the analysis, collected by many national meteorological services around the world, are the adjusted data of the [Global Historical Climatology Network (GHCN) Vs. 3](http://www.ncdc.noaa.gov/ghcnm/) (this represents a change from prior use of unadjusted Vs. 2 data) (Peterson and Vose, 1997 and 1998), [United States Historical Climatology Network (USHCN)](http://www.ncdc.noaa.gov/oa/climate/research/ushcn/) data, and [SCAR (Scientific Committee on Antarctic Research)](http://www.antarctica.ac.uk/met/READER/) data from Antarctic stations. Documentation of the basic analysis method is provided by Hansen et al. (1999), with several modifications described by Hansen et al. (2001). The GISS analysis is updated monthly, however CDIAC's presentation of the data here is updated annually.
+## Revision and coverage
 
-### Key finding
-> The global mean temperature for 2014 was the warmest on record (see [Trends section](http://cdiac.ornl.gov/trends/temp/hansen/hansen.html#trends) for further details)
+The December 2026 refresh replaces the former CDIAC-hosted GISTEMP version with NASA GISTEMP v4 throughout the history. Historical values have therefore changed; do not splice this release with older releases. All previous year keys and column names/types are retained, and ten years are added to each file. The legacy metadata labelled band boundaries 23.6°; this release follows NASA v4’s published 24° labels and does not claim exact geographic equivalence. NASA v4 also supplies latitude-band values before 1900, where the old files had gaps. The five-year means are calculated from the published annual values rather than copied from CDIAC's older tables. Incomplete 2026 annual observations are excluded.
 
+## Source and licence
 
-### Sources
+Primary sources: [NASA station-only global means](https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts.csv) and [NASA land-ocean zonal annual means](https://data.giss.nasa.gov/gistemp/tabledata_v4/ZonAnn.Ts+dSST.csv), downloaded 10 December 2026. [GISTEMP methodology and citation](https://data.giss.nasa.gov/gistemp/).
 
-1. 
-  * Name: Global Annual Temperature Anomalies (Land), 1880-2014
-  * Web: http://cdiac.ornl.gov/ftp/trends/temp/hansen/gl_land.txt
-1. 
-  * Name: Global Annual Temperature Anomalies (Land+Ocean), 1880-2014
-  * Web: http://cdiac.ornl.gov/ftp/trends/temp/hansen/gl_land_ocean.txt
-1. 
-  * Name: Hemispheric Temperature Anomalies (Land+Ocean), 1880-2014
-  * Web: http://cdiac.ornl.gov/ftp/trends/temp/hansen/nhsh.txt
-1. 
-  * Name: Global Annual Temperature Anomalies (Land+Ocean) for three latitude bands, 1900-2014
-  * Web: http://cdiac.ornl.gov/ftp/trends/temp/hansen/norlowsou.txt
+NASA-produced data are US government public-domain material. Credit NASA GISS, GISTEMP Team, GISTEMP v4 (2026), and Lenssen et al. (2019), Improvements in the GISTEMP uncertainty model, Journal of Geophysical Research: Atmospheres, doi:10.1029/2018JD029522. No NASA endorsement is implied. [NASA use guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/).
 
-## Preparation
+## Upkeep
 
-### Requirements
-
-Python 2 together with modules urllib and csv are required in order to process the data. 
-
-### Processing
-
-Run the following script from this directory to download and process the data:
-
-```bash
-make
-```
-
-### Resources
-
-The raw data are stored in `./archive/`. The processed data can be found in `./data`.
-
-## License
-
-### Data
-
-Data are sourced from US Federal government funded agency and no copyright restrictions are applied. More specifically:
-
-> If you wish to use a diagram, image, graph, table, or other materials from the CDIAC website and are concerned with obtaining permission and possible copyright restrictions, there should be no concerns. All of the reports, graphics, data, and other information on the CDIAC website are freely and publicly available without copyright restrictions.[*][permissions]
-
-### Additional work
-
-> All the additional work made to build this Data Package is made available under the Public Domain Dedication and License v1.0 whose full text can be found at: http://www.opendatacommons.org/licenses/pddl/1.0/
-
-## Citations
-
-> Ruedy, R., M. Sato, and K. Lo. 2015. NASA GISS Surface Temperature (GISTEMP) Analysis. In Trends: A Compendium of Data on Global Change. Carbon Dioxide Information Analysis Center, Oak Ridge National Laboratory, U.S. Department of Energy, Oak Ridge, Tenn., U.S.A. doi: 10.3334/CDIAC/cli.001 .
-
-
-[permissions]: http://cdiac.ornl.gov/permission.html
+This is a frozen snapshot captured 10 December 2026, with complete annual data through 2025. There is no scheduled refresh. A maintainer can run `python3 scripts/process.py` and the tests, then run DataPressr's data gate against HEAD before committing. The manual refresh workflow runs that same gate before its commit step. Any later refresh must also update this page's coverage, snapshot date and headline figures.

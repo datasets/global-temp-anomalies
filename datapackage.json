@@ -1,14 +1,14 @@
 {
-  "description": "Data are sourced from Carbon Dioxide Information Analysis Center (CDIAC). Four different series are provided: Global Annual Temperature Anomalies (Land) 1880-2014, Global Annual Temperature Anomalies (Land and Ocean) 1880-2014, Hemispheric Temperature Anomalies (Land+ Ocean) 1880-2014 and Annual Temperature anomalies (Land + Ocean) for three latitude bands that cover 30%, 40% and 30% of the global area, respectively, 1900-2014.",
-  "homepage": "http://cdiac.ornl.gov/trends/temp/hansen/hansen.html",
+  "description": "Annual NASA GISTEMP v4 temperature anomalies for the globe, hemispheres and three latitude bands, 1880\u20132025, relative to 1951\u20131980; annual values and centered five-year means.",
+  "homepage": "https://data.giss.nasa.gov/gistemp/",
   "keywords": [
     "climate"
   ],
   "licenses": [
     {
-      "name": "ODC-PDDL-1.0",
-      "path": "http://opendatacommons.org/licenses/pddl/",
-      "title": "Open Data Commons Public Domain Dedication and License v1.0"
+      "name": "US-PD",
+      "title": "US government public domain",
+      "path": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
     }
   ],
   "name": "global-temp-anomalies",
@@ -27,7 +27,7 @@
             "type": "date"
           },
           {
-            "description": "Global annual anomalies computed from land data, in degrees C",
+            "description": "NASA station-only global temperature anomaly in degrees C relative to 1951\u20131980; five-year mean in the smoothed resource.",
             "name": "Land",
             "type": "number"
           },
@@ -47,24 +47,25 @@
             "type": "number"
           },
           {
-            "description": "Latitude band (90N-23.6N, 30% of global area) annual anomalies computed from land and ocean data, in degrees C",
+            "description": "NASA v4 latitude band 24N\u201390N, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
             "name": "Band 1",
             "type": "number"
           },
           {
-            "description": "Latitude band (23.6N-23.6S, 40% of global area) annual anomalies computed from land and ocean data, in degrees C",
+            "description": "NASA v4 latitude band 24S\u201324N, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
             "name": "Band 2",
             "type": "number"
           },
           {
-            "description": "Latitude band (23.6S-90S, 30% of global area) annual anomalies computed from land and ocean data, in degrees C",
+            "description": "NASA v4 latitude band 90S\u201324S, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
             "name": "Band 3",
             "type": "number"
           }
         ],
         "missingValues": [
           ""
-        ]
+        ],
+        "primaryKey": "Year"
       },
       "profile": "tabular-data-resource",
       "encoding": "utf-8"
@@ -83,7 +84,7 @@
             "type": "date"
           },
           {
-            "description": "Global 5-year anomalies mean computed from land data, in degrees C",
+            "description": "NASA station-only global temperature anomaly in degrees C relative to 1951\u20131980; five-year mean in the smoothed resource.",
             "name": "Land",
             "type": "number"
           },
@@ -103,24 +104,25 @@
             "type": "number"
           },
           {
-            "description": "Latitude band (90N-23.6N, 30% of global area) 5-year anomalies mean computed from land and ocean data, in degrees C",
+            "description": "NASA v4 latitude band 24N\u201390N, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
             "name": "Band 1",
             "type": "number"
           },
           {
-            "description": "Latitude band (23.6N-23.6S, 40% of global area) 5-year anomalies mean computed from land and ocean data, in degrees C",
+            "description": "NASA v4 latitude band 24S\u201324N, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
             "name": "Band 2",
             "type": "number"
           },
           {
-            "description": "Latitude band (23.6S-90S, 30% of global area) 5-year anomalies mean computed from land and ocean data, in degrees C",
+            "description": "NASA v4 latitude band 90S\u201324S, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
             "name": "Band 3",
             "type": "number"
           }
         ],
         "missingValues": [
           ""
-        ]
+        ],
+        "primaryKey": "Year"
       },
       "profile": "tabular-data-resource",
       "encoding": "utf-8"
@@ -128,24 +130,12 @@
   ],
   "sources": [
     {
-      "name": "Global Annual Temperature Anomalies (Land), 1880-2014",
-      "path": "http://cdiac.ornl.gov/ftp/trends/temp/hansen/gl_land.txt",
-      "title": "Global Annual Temperature Anomalies (Land), 1880-2014"
+      "title": "NASA GISS GISTEMP v4 station-only global annual means",
+      "path": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts.csv"
     },
     {
-      "name": "Global Annual Temperature Anomalies (Land+Ocean), 1880-2014",
-      "path": "http://cdiac.ornl.gov/ftp/trends/temp/hansen/gl_land_ocean.txt",
-      "title": "Global Annual Temperature Anomalies (Land+Ocean), 1880-2014"
-    },
-    {
-      "name": "Hemispheric Temperature Anomalies (Land+Ocean), 1880-2014",
-      "path": "http://cdiac.ornl.gov/ftp/trends/temp/hansen/nhsh.txt",
-      "title": "Hemispheric Temperature Anomalies (Land+Ocean), 1880-2014"
-    },
-    {
-      "name": "Global Annual Temperature Anomalies (Land+Ocean) for three latitude bands, 1900-2014",
-      "path": "http://cdiac.ornl.gov/ftp/trends/temp/hansen/norlowsou.txt",
-      "title": "Global Annual Temperature Anomalies (Land+Ocean) for three latitude bands, 1900-2014"
+      "title": "NASA GISS GISTEMP v4 land-ocean zonal annual means",
+      "path": "https://data.giss.nasa.gov/gistemp/tabledata_v4/ZonAnn.Ts+dSST.csv"
     }
   ],
   "title": "Nasa GISS Surface Temperature (GISTEMP) Analysis",
@@ -168,5 +158,16 @@
     }
   ],
   "collection": "climate-change",
-  "profile": "data-package"
+  "profile": "data-package",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "minRows": 146,
+      "key": "Year",
+      "maxKeyLoss": 0,
+      "dateField": "Year"
+    }
+  },
+  "status": "structured"
 }
