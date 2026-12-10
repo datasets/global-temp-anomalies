@@ -1,8 +1,8 @@
 {
   "contentExclude": [
-    "archive/**",
-    "scripts/**",
-    "tests/**",
+    "archive",
+    "scripts",
+    "tests",
     "AGENTS.md",
     "Makefile"
   ]
