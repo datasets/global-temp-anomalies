@@ -138,23 +138,66 @@
       "path": "https://data.giss.nasa.gov/gistemp/tabledata_v4/ZonAnn.Ts+dSST.csv"
     }
   ],
-  "title": "Nasa GISS Surface Temperature (GISTEMP) Analysis",
+  "title": "NASA GISTEMP surface temperature anomalies",
   "views": [
     {
       "name": "graph",
-      "title": "Global Annual Anomalies",
-      "specType": "simple",
-      "spec": {
-        "type": "line",
-        "group": "Year",
-        "series": [
-          "Land",
-          "Land and Ocean"
-        ]
-      },
+      "title": "Global temperature anomaly, 1880\u20132025",
       "resources": [
         "annual"
-      ]
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "fold": [
+              "Land and Ocean",
+              "Land"
+            ],
+            "as": [
+              "Series",
+              "Anomaly"
+            ]
+          },
+          {
+            "calculate": "datum.Series == 'Land' ? 'Land stations only' : 'Land and ocean'",
+            "as": "Measure"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.8
+        },
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "temporal",
+            "timeUnit": "year",
+            "axis": {
+              "title": null,
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "Anomaly",
+            "type": "quantitative",
+            "axis": {
+              "title": "\u00b0C relative to 1951\u20131980"
+            }
+          },
+          "color": {
+            "field": "Measure",
+            "type": "nominal",
+            "title": null,
+            "legend": {
+              "orient": "bottom"
+            }
+          }
+        }
+      }
     }
   ],
   "collection": "climate-change",
