@@ -1,5 +1,5 @@
 {
-  "description": "Annual NASA GISTEMP v4 temperature anomalies for the globe, hemispheres and three latitude bands, 1880\u20132025, relative to 1951\u20131980; annual values and centered five-year means.",
+  "description": "2024 was the hottest year since 1880 at 1.28°C above the 1951–1980 average, and 2025 the second hottest at 1.19°C; over land alone 2024 was 1.57°C above. NASA GISTEMP v4 annual anomalies for the globe, both hemispheres and three latitude bands, 1880–2025, with centred five-year means.",
   "homepage": "https://data.giss.nasa.gov/gistemp/",
   "keywords": [
     "climate"
@@ -27,7 +27,7 @@
             "type": "date"
           },
           {
-            "description": "NASA station-only global temperature anomaly in degrees C relative to 1951\u20131980; five-year mean in the smoothed resource.",
+            "description": "NASA station-only global temperature anomaly in degrees C relative to 1951–1980; five-year mean in the smoothed resource.",
             "name": "Land",
             "type": "number"
           },
@@ -47,17 +47,17 @@
             "type": "number"
           },
           {
-            "description": "NASA v4 latitude band 24N\u201390N, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
+            "description": "NASA v4 latitude band 24N–90N, anomaly in degrees C relative to 1951–1980; centered five-year mean in the smoothed resource.",
             "name": "Band 1",
             "type": "number"
           },
           {
-            "description": "NASA v4 latitude band 24S\u201324N, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
+            "description": "NASA v4 latitude band 24S–24N, anomaly in degrees C relative to 1951–1980; centered five-year mean in the smoothed resource.",
             "name": "Band 2",
             "type": "number"
           },
           {
-            "description": "NASA v4 latitude band 90S\u201324S, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
+            "description": "NASA v4 latitude band 90S–24S, anomaly in degrees C relative to 1951–1980; centered five-year mean in the smoothed resource.",
             "name": "Band 3",
             "type": "number"
           }
@@ -84,7 +84,7 @@
             "type": "date"
           },
           {
-            "description": "NASA station-only global temperature anomaly in degrees C relative to 1951\u20131980; five-year mean in the smoothed resource.",
+            "description": "NASA station-only global temperature anomaly in degrees C relative to 1951–1980; five-year mean in the smoothed resource.",
             "name": "Land",
             "type": "number"
           },
@@ -104,17 +104,17 @@
             "type": "number"
           },
           {
-            "description": "NASA v4 latitude band 24N\u201390N, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
+            "description": "NASA v4 latitude band 24N–90N, anomaly in degrees C relative to 1951–1980; centered five-year mean in the smoothed resource.",
             "name": "Band 1",
             "type": "number"
           },
           {
-            "description": "NASA v4 latitude band 24S\u201324N, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
+            "description": "NASA v4 latitude band 24S–24N, anomaly in degrees C relative to 1951–1980; centered five-year mean in the smoothed resource.",
             "name": "Band 2",
             "type": "number"
           },
           {
-            "description": "NASA v4 latitude band 90S\u201324S, anomaly in degrees C relative to 1951\u20131980; centered five-year mean in the smoothed resource.",
+            "description": "NASA v4 latitude band 90S–24S, anomaly in degrees C relative to 1951–1980; centered five-year mean in the smoothed resource.",
             "name": "Band 3",
             "type": "number"
           }
@@ -185,7 +185,7 @@
             "field": "Anomaly",
             "type": "quantitative",
             "axis": {
-              "title": "\u00b0C relative to 1951\u20131980"
+              "title": "°C relative to 1951–1980"
             }
           },
           "color": {
@@ -194,6 +194,16 @@
             "title": null,
             "legend": {
               "orient": "bottom"
+            },
+            "scale": {
+              "domain": [
+                "Land and ocean",
+                "Land stations only"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
             }
           }
         }

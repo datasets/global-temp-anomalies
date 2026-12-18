@@ -1,4 +1,4 @@
-NASA GISTEMP temperature anomalies for the globe, both hemispheres and three latitude bands, from 1880 to 2025. Values are degrees Celsius relative to the 1951–1980 average.
+2024 was the hottest year since 1880 at 1.28°C above the 1951–1980 average, and 2025 the second hottest at 1.19°C; over land alone 2024 was 1.57°C above. NASA GISTEMP temperature anomalies for the globe, both hemispheres and three latitude bands, from 1880 to 2025. Values are degrees Celsius relative to the 1951–1980 average.
 
 ## What stands out
 
