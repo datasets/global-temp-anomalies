@@ -1,4 +1,4 @@
-2024 is the hottest full year in this file, which covers 1880 to 2025: it was 1.28°C above the 1951–1980 average (1.57°C over land alone), and 2025 was second at 1.19°C. 2026 is on course to be hotter: NASA's [January to November figures](https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv) average about 1.31°C. NASA GISTEMP temperature anomalies for the globe, both hemispheres and three latitude bands, from 1880 to 2025. Values are degrees Celsius relative to the 1951–1980 average.
+2024 is the hottest full year in this file, which covers 1880 to 2025: it was 1.28°C above the 1951–1980 average (1.57°C in NASA's estimate from land weather stations only), and 2025 was second at 1.19°C. 2026 is on course to be hotter: NASA's [January to November figures](https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv) average about 1.31°C. NASA GISTEMP temperature anomalies for the globe, both hemispheres and three latitude bands, from 1880 to 2025. Values are degrees Celsius relative to the 1951–1980 average.
 
 ## What stands out
 
